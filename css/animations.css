@@ -1,0 +1,15 @@
+/* One orchestrated hero moment: headline lines rise, the photo panel is "sprayed" in by a yellow wipe */
+@keyframes rise{from{transform:translateY(34px);opacity:0}to{transform:none;opacity:1}}
+@keyframes wipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+@keyframes grid{from{background-position:0 0,0 0}to{background-position:56px 0,0 56px}}
+.hero h1 span{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.hero h1 span:nth-child(2){animation-delay:.15s}
+.hero p,.hero .btns{animation:rise .8s .35s cubic-bezier(.2,.7,.2,1) both}.hero .btns{animation-delay:.5s}
+.frame img{animation:rise .9s .2s both}
+.frame::after{content:"";position:absolute;inset:0;background:var(--y);animation:wipe 1s .55s cubic-bezier(.7,0,.2,1) forwards}
+.tag{animation:rise .7s 1.3s both}
+.hero::before{animation:grid 14s linear infinite}
+/* Scroll reveals only where entrance matters: grids of cards and the gallery */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
+.js .rv:nth-child(3n+2){transition-delay:.08s}.js .rv:nth-child(3n){transition-delay:.16s}
+.pimg img{transition:opacity .35s}.pimg img.sw{opacity:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.frame::after{display:none}.js .rv{opacity:1;transform:none}}
